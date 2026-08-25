@@ -1,16 +1,21 @@
 # Núcleo
 
-Mini sistema operacional experimental dentro do navegador.
+Ambiente de desktop experimental dentro do navegador, construído com primitives reais da Web.
 
 ## Implementado
+
 - window manager com foco, arraste, minimizar e fechar;
-- tabela de processos e PIDs;
+- **um Web Worker real por aplicativo aberto**;
+- tabela de processos baseada nos Workers ativos;
+- heartbeat real (`postMessage`/`message`) para estado do processo;
+- encerramento real com `worker.terminate()`;
 - shell/terminal com parser próprio;
-- filesystem virtual persistido em `localStorage`;
+- filesystem do aplicativo persistido em `localStorage`;
 - comandos `ls`, `cat`, `write`, `rm`, `ps`, `date`, `whoami`, `echo`;
 - explorador de arquivos;
 - bloco de notas persistente;
-- taskbar e menu de aplicativos;
-- layout adaptado para telas menores.
+- taskbar e menu de aplicativos.
 
-O objetivo não é simular Linux com texto falso, mas demonstrar conceitos de sistemas usando primitives da Web.
+O estado inicial de arquivos/notas é vazio. `whoami` usa uma identidade gerada para a sessão atual, em vez de um nome pré-fabricado.
+
+O Núcleo não afirma controlar processos ou arquivos do sistema operacional hospedeiro. Tudo que ele apresenta corresponde a recursos reais criados pelo próprio aplicativo no sandbox do navegador.
